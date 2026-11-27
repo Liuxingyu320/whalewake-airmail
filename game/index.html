@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c42">
+  <title>Whalewake Air Mail · 鲸航邮局</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="flightdeck.css">
+</head>
+<body data-mode="desk">
+  <main id="station">
+    <canvas id="world" aria-label="Three-dimensional flight over the Whalewake archipelago"></canvas>
+    <div class="film-edge" aria-hidden="true"></div>
+    <header class="masthead">
+      <div class="wordmark"><canvas id="emblem" width="116" height="90" aria-hidden="true"></canvas><div><b>Whalewake</b><span>AIR MAIL</span></div></div>
+      <div class="utilities">
+        <button id="language" type="button" aria-label="Switch language">中文</button>
+        <button id="sound" class="icon-button" type="button" aria-label="Sound"><span class="speaker-icon" aria-hidden="true">◖</span></button>
+        <button id="book" class="icon-button" type="button" aria-label="Flight manual"><span aria-hidden="true">?</span></button>
+        <button id="pause" class="icon-button" type="button" aria-label="Pause"><span class="pause-icon" aria-hidden="true"></span></button>
+      </div>
+    </header>
+    <section id="dispatch" class="paper" aria-labelledby="route-title">
+      <div class="paper-head"><div><div class="eyebrow" id="dispatch-label"></div><div id="route-shift"></div></div><canvas id="stamp" width="196" height="176" aria-hidden="true"></canvas></div>
+      <h1 id="route-title"></h1>
+      <p id="route-brief"></p>
+      <div class="route-select"><button id="prev" type="button" aria-label="Previous route">‹</button><div><span id="route-count"></span><small id="record"></small></div><button id="next" type="button" aria-label="Next route">›</button></div>
+      <button id="listen" class="secondary" type="button" hidden></button>
+      <button class="primary" id="launch" type="button"><span></span><b aria-hidden="true">↗</b></button>
+      <div id="desk-controls" class="desk-controls"></div>
+    </section>
+    <div id="compass" class="in-flight"><canvas id="compass-face" width="560" height="82" aria-hidden="true"></canvas><div><span id="heading-label"></span> <strong id="heading">000° N</strong></div></div>
+    <section id="waybill" class="in-flight" aria-label="Current objective">
+      <div class="waybill-top"><span id="service"></span><span id="leg"></span></div>
+      <div id="objective"></div><div id="objective-hint"></div><div id="leg-track" aria-hidden="true"></div>
+    </section>
+    <div id="target" class="in-flight"><span class="target-notch"></span><span id="target-label"></span></div>
+    <div id="radio-note" role="status"></div>
+    <canvas id="cockpit" width="1400" height="300" aria-hidden="true"></canvas>
+    <div id="instruments" class="in-flight">
+      <div class="meter"><canvas id="speed-dial" width="180" height="112" aria-hidden="true"></canvas><b id="speed">76</b><small id="speed-label"></small></div>
+      <div class="meter"><canvas id="alt-dial" width="180" height="112" aria-hidden="true"></canvas><b id="altitude">84</b><small id="alt-label"></small></div>
+      <div class="power"><div><span id="fuel-label"></span><strong id="fuel"></strong></div><i><em id="fuel-bar"></em></i><div><span id="hull-label"></span><strong id="hull"></strong></div><i><em id="hull-bar"></em></i><small id="flap-state"></small></div>
+    </div>
+    <div id="chart" class="in-flight"><canvas id="chart-face" width="256" height="256" aria-label="Local chart with the aircraft and next objective"></canvas><div id="chart-name"></div></div>
+    <div id="pilot-cue" class="in-flight"><strong></strong><span></span><div id="recording"><i></i></div></div>
+    <div id="overlay" hidden>
+      <section class="paper dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
+        <div class="paper-head"><div class="eyebrow" id="dialog-label"></div><canvas id="dialog-stamp" width="164" height="134" aria-hidden="true"></canvas></div>
+        <h2 id="dialog-title"></h2><div id="dialog-body"></div><div id="dialog-actions"></div>
+      </section>
+    </div>
+    <div id="startup-error" hidden role="alert">Whalewake needs WebGL. Enable hardware acceleration in your desktop browser and reopen this file.<br>鲸航邮局需要 WebGL。请开启桌面浏览器的图形加速，再打开此文件。</div>
+  </main>
+  <noscript>This game needs JavaScript. 鲸航邮局需要启用 JavaScript。</noscript>
+  <script src="vendor/three.min.js"></script>
+  <script src="src/workshop.js"></script>
+  <script src="src/routes.js"></script>
+  <script src="src/sea-sky.js"></script>
+  <script src="src/archipelago.js"></script>
+  <script src="src/skywhales.js"></script>
+  <script src="src/postplane.js"></script>
+  <script src="src/waymarks.js"></script>
+  <script src="src/tide-marks.js"></script>
+  <script src="src/flight.js"></script>
+  <script src="src/radio.js"></script>
+  <script src="src/instruments.js"></script>
+  <script src="src/dispatch.js"></script>
+  <script src="src/pilot.js"></script>
+</body>
+</html>
